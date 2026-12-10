@@ -122,6 +122,15 @@ textarea{width:100%;height:90px;border-radius:12px;border:3px solid var(--ink);p
 .oppx{display:flex;gap:10px;margin-top:3px;font-size:12px;font-weight:900}.oppx span{background:#ffffff18;border-radius:9px;padding:2px 8px}#oppRew{color:var(--y)}
 .tapme{top:40%!important}
 @media (max-height:700px){.rail{top:calc(var(--sat) + 120px)}.rail button{width:58px;padding:4px 2px}.rail i{font-size:22px;line-height:26px}.logo{display:none}}
+.fg .fgtop{display:flex;gap:12px;align-items:center;width:100%}.fgtop img{width:96px;height:96px;border-radius:50%;border:5px solid var(--y);flex:none}.fgtop>div{flex:1;display:flex;flex-direction:column;gap:3px}
+.fgtop b{font-family:Bangers,Impact;font-weight:400;font-size:28px;line-height:1}.lvb{align-self:flex-start;background:#1a0d0a;color:var(--y);border-radius:9px;padding:2px 8px;font:900 13px Rubik}
+.xpb{height:10px;background:#1a0d0a66;border-radius:9px;overflow:hidden}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#7cf,#c77dff);width:0}.fgtop small{font-size:11px;font-weight:900;opacity:.85}
+.fgpts{margin:0;font-weight:900;font-size:14px}.fgpts.hot{background:#1a0d0a;color:var(--y);border-radius:12px;padding:5px 12px;animation:pulse 1.2s infinite}
+#fgStats{width:100%;display:flex;flex-direction:column;gap:6px}.fst{display:flex;align-items:center;gap:10px;background:#1a0d0a55;border-radius:14px;padding:7px 10px}.fst>i{font-style:normal;font-size:28px}.fst>div{flex:1;display:flex;flex-direction:column;gap:2px}
+.fst b{font-family:Bangers,Impact;font-weight:400;font-size:19px}.fst b span{font-family:Rubik;font-size:12px;opacity:.8}.fst em{font-style:normal;font-size:11px;opacity:.9}.pips{display:flex;gap:3px}.pips u{flex:1;height:7px;border-radius:4px;background:#fff3}.pips u.on{background:var(--y)}
+.fst button{width:44px;height:44px;border-radius:50%;border:3px solid #1a0d0a;background:linear-gradient(#3ee07a,#149a48);font:30px Bangers,Impact;color:#fff;box-shadow:0 4px 0 #0a5c2a}.fst button:disabled{opacity:.3;box-shadow:none}
+.rail u#meLv{background:#7b2cbf}
+.rxp{display:flex;align-items:center;gap:8px;width:100%;font-weight:900;font-size:14px;flex-wrap:wrap}.rxp .xpb{flex:1}.rxp .lvup{width:100%;background:#1a0d0a;color:var(--y);border-radius:10px;padding:5px 10px;text-align:center;animation:pop .5s}
 /* coach */
 #coach{position:absolute;left:50%;top:calc(var(--sat) + 96px);transform:translate(-50%,-10px) scale(.9);width:min(360px,88vw);background:#fff;color:#1a0d0a;border:4px solid #1a0d0a;border-radius:18px;padding:9px 14px;font:700 16px/1.25 Rubik,system-ui;text-align:center;box-shadow:0 6px 0 #1a0d0a;opacity:0;transition:.2s;pointer-events:none;z-index:3}
 #coach.on{opacity:1;transform:translate(-50%,0) scale(1)}#coach b{color:#e0182a}
@@ -162,7 +171,7 @@ textarea{width:100%;height:90px;border-radius:12px;border:3px solid var(--ink);p
 <div id="home" class="scr">
   <div class="topbar"><button id="bLeague" class="lg"><span id="lgE">🪵</span><span class="lgt"><b>🏆 <span id="tro">0</span></b><i><em id="lgBar"></em></i></span></button><div class="pill">🪙 <b id="coins">0</b></div><div class="pill" id="streak"></div><button class="ic" id="bSnd">🔊</button></div>
   <h1 class="logo"><span>SLAP ME</span><small>IF YOU CAN</small></h1>
-  <div class="rail l"><button id="bMe"><img id="meImg" alt=""><span>My face</span></button><button id="bFriend"><i>😈</i><span>Friend's face</span></button><button id="bLink"><i>📲</i><span>Challenge</span></button></div>
+  <div class="rail l"><button id="bMe"><img id="meImg" alt=""><span>My fighter</span><u id="meLv"></u></button><button id="bFriend"><i>😈</i><span>Friend's face</span></button><button id="bLink"><i>📲</i><span>Challenge</span></button></div>
   <div class="rail r"><button id="b2p" class="hot"><i>👥</i><span>Play friends</span></button><button id="bShop"><i>🎒</i><span>Weapons</span></button><button id="bBadges"><i>🏅</i><span>Badges</span><u id="bdgN"></u></button><button id="bBoard"><i>👑</i><span>Ranking</span></button></div>
   <div class="tapme">👆 tap the face</div>
   <div class="bottom">
@@ -178,7 +187,7 @@ textarea{width:100%;height:90px;border-radius:12px;border:3px solid var(--ink);p
   <h2 id="rTitle"></h2>
   <div class="faces"><div class="w"><img id="rFaceW" alt=""><span>👑</span></div><div class="l"><img id="rFaceL" alt=""><span>💫</span></div></div>
   <video id="rVid" muted loop playsinline autoplay></video>
-  <div id="rTro" class="rtro"></div><div id="rScore"></div><div id="rStats" class="brk"></div><div id="rBdg" class="rbdg"></div><div id="rExtra" class="extra"></div>
+  <div id="rTro" class="rtro"></div><div id="rXp" class="rxp"></div><div id="rScore"></div><div id="rStats" class="brk"></div><div id="rBdg" class="rbdg"></div><div id="rExtra" class="extra"></div>
   <div class="rbtn"><button id="bClip" class="big">📲 SEND THE CLIP</button>
   <div class="row2"><button id="bRew" class="mid g">📺</button><button id="bNext" class="mid">🔁 PLAY AGAIN</button></div>
   <div class="row2"><button id="bLinkR" class="mid s">⚔️ Challenge a friend</button><button id="bMeR" class="mid s">📸 My face</button><button id="bHome" class="mid s">🏠 Home</button></div>
@@ -217,14 +226,21 @@ textarea{width:100%;height:90px;border-radius:12px;border:3px solid var(--ink);p
     <div class="vs2"><button id="p2a" class="slot"><img alt=""><span></span></button><b>VS</b><button id="p2b" class="slot"><img alt=""><span></span></button></div>
     <button id="p2go" class="big">👋 LET'S GO</button><button id="mpBack2" class="mid s">◀ Back</button></div>
 </div></div>
+<div id="ovFighter" class="ov"><div class="card fg"><button class="close">✕</button><h2>🥊 MY FIGHTER</h2>
+  <div class="fgtop"><img id="fgImg" alt=""><div><b id="fgName"></b><span id="fgLv" class="lvb"></span><div class="xpb"><i id="fgXp"></i></div><small id="fgXpT"></small></div></div>
+  <p id="fgPts" class="fgpts"></p><div id="fgStats"></div>
+  <div class="row2"><button id="fgPhoto" class="mid">📸 Photo</button><button id="fgRen" class="mid">✏️ Name</button></div>
+  <p class="tiny">💾 Your fighter is saved on this phone. Make a backup to keep it if you change phone or clear Safari.</p>
+  <div class="row2"><button id="fgSave" class="mid g">💾 Backup</button><label class="mid">📂 Restore<input id="fgLoad" type="file" accept="application/json,.json" hidden></label></div></div></div>
+<div id="ovWelcome" class="ov"><div class="card"><h2>👋 WELCOME!</h2><p class="sub" style="font-size:16px">Create your fighter once: <b>your face</b> gets slapped, <b>levels up</b> and gets <b>stronger</b>. It stays saved on your phone.</p>
+  <img src="" id="wlImg" alt="" style="width:110px;height:110px;border-radius:50%;border:5px solid #1a0d0a"><button id="wlGo" class="big">📸 CREATE MY FIGHTER</button><button id="wlSkip" class="link">▶ Play first, later</button></div></div>
 <div id="ovBadges" class="ov"><div class="card"><button class="close">✕</button><h2>🏅 BADGES</h2><p class="sub"><b id="bgCount"></b> unlocked · each one pays 🪙</p><div id="bgList" class="bgl"></div></div></div>
 <div id="ovLeague" class="ov"><div class="card"><button class="close">✕</button><h2>🏆 SLAP LEAGUE</h2><p class="sub">Win duels to earn trophies 🏆 and climb. Lose and you drop a few. Higher league = tougher opponents.</p><p class="lgme"><b id="lgTro"></b> 🏆</p><div id="lgList" class="lgl"></div></div></div>
 <div id="ovShare" class="ov"><div class="card"><button class="close">✕</button><h2>📲 SEND THE CHALLENGE</h2><textarea id="shTxt" readonly></textarea><a id="shWa" class="big wa" target="_blank" rel="noopener">WhatsApp</a><button id="shCopy" class="mid">📋 Copy link</button></div></div>
 <div id="ovChal" class="ov"><div class="card chal"><img id="chImg" alt=""><h2 id="chT"></h2><p id="chS" class="sub"></p><button id="chGo" class="big">👋 SLAP</button><p class="hint">Then send them YOUR face 😏</p></div></div>
 <div id="ovAd" class="ov ad"><div class="card"><p class="tiny" id="adKind">Advertisement</p><div class="adbox">📺<br><b>AD SPACE</b><br><small>(demo)</small></div><p class="sub"><b id="adN">3</b></p><button id="adSkip" class="mid">Continue ▶</button></div></div>
 <div id="toast"></div>
-<script src="peerjs.min.js"></script>
-<script>
+<script src="peerjs.min.js"></script><script>
 "use strict";
 // ===== AUDIO: all sounds synthesized (no files) =====
 const AU={ctx:null,master:null,rec:null,on:true,nb:null,music:null};
@@ -503,7 +519,7 @@ function LY(w,h,clip){const hm=M.phase==='home'&&!clip;const k=Math.min(w*.84/HW
 function facePt(fx,fy){return[HOX+fx-HW/2,HOY+fy-HH*.86];} // face coords -> pivot-local head units
 // ===== match flow =====
 function startMatch(mode,A,B,opts={}){
-  M.mode=mode;M.f=[A,B];A.hp=A.max=100;B.hp=B.max=100;A.marks=[];B.marks=[];A.ver++;B.ver++;A.teeth=B.teeth=0;
+  M.mode=mode;M.f=[A,B];{const k=mode==='online'?.5:mode==='2p'?0:1;A.hp=A.max=100+Math.round(4*k*stOf(A).tg);B.hp=B.max=100+Math.round(4*k*stOf(B).tg);}A.marks=[];B.marks=[];A.ver++;B.ver++;A.teeth=B.teeth=0;
   rollAcc(A);rollAcc(B);A.curse=B.curse=null;M.sabUsed=[0,0];M.ctr=0;M.curse=null;M.sab=null;M.sbFly=null;M.turn=opts.first||0;M.turnNo=0;M.ended=false;M.combo=[0,0];M.cmb=0;M.crit=0;FX.bubble=null;M.endQueued=false;M.hit=false;M.koR=0;M.winner=0;M.res=null;M.opts=opts;M.stats={perfect:0,teeth:0,dmg:0,minHp:100,weapons:{},turns:0,ctr:0,dodge:0,sab:0,spin:0};
   FX.p=[];FX.tx=[];FX.bursts=[];FX.stamp=null;FX.confetti=0;resetHead();TS=1;
   M.snap=null;REPLAY.on=false;
@@ -535,7 +551,7 @@ function onTap(){
   if(M.phase==='home'){return;}
   if(M.phase==='banner'&&M.pt>.25){setPhase('roll');return;}
   if(M.phase==='aim'){
-    if(!humanAtt()){const D=M.dz;if(!D||D.done)return;if(!D.on){defRes(0,1);return;}const rt=GT-D.sigT;defRes(rt<.3?3:rt<.45?2:rt<.65?1:0);return;}
+    if(!humanAtt()){const D=M.dz;if(!D||D.done)return;if(!D.on){defRes(0,1);return;}const rt=GT-D.sigT,rb=.01*statK()*stOf(M.f[0]).rf;defRes(rt<.3+rb?3:rt<.45+rb?2:rt<.65+rb?1:0);return;}
     const g=M.g;const q=qualOf(g);M.tapT=GT;M.q=q;M.sab=null;showQualPop(q,false);
     if(ONL()){netSend('t',{n:M.turnNo,w:M.weapon.id,q});M.defQ=-1;setPhase('wait');return;}
     startSwing();}
@@ -554,7 +570,7 @@ function showQualPop(q,def){const L=LY(W,H);FX.tx.push({txt:def?('🛡️ '+DEFN
 function startSwing(G){
   const v=victim(),w=M.weapon;M.side=Math.random()<.5?1:-1;let dmg;
   if(G){M.ctr=G.ctr?1:0;M.side=G.side;dmg=G.dmg;M.crit=G.crit;M.cmb=G.cmb;M.q=G.q;M.defQ=G.dq;M.seed=G.seed;}else{
-  if(humanAtt()){dmg=QDMG[M.q]*w.mult*(.94+Math.random()*.12)*(SV.matches<2&&SOLO()?1.15:1);if(ONL())dmg*=1.25*DEF[Math.max(0,M.defQ)];}else{dmg=QDMG[M.q]*w.mult*(.94+Math.random()*.12)*DEF[Math.max(0,M.defQ)];if(SV.matches<2)dmg*=.72;}
+  if(humanAtt()){dmg=QDMG[M.q]*w.mult*(.94+Math.random()*.12)*(SV.matches<2&&SOLO()?1.15:1)*(1+.03*statK()*stOf(attacker()).pw);if(ONL())dmg*=1.25*DEF[Math.max(0,M.defQ)];}else{dmg=QDMG[M.q]*w.mult*(.94+Math.random()*.12)*DEF[Math.max(0,M.defQ)];if(SV.matches<2)dmg*=.72;}
   M.crit=0;if(humanAtt()){const ci=M.mode==='2p'?M.turn:0;M.combo[ci]=M.q===3?M.combo[ci]+1:0;M.cmb=M.combo[ci];if(M.cmb>=2)dmg*=1+.25*(M.cmb-1);if(M.q>=2&&Math.random()<(SV.matches<1&&SOLO()?.18:.1)){M.crit=1;dmg*=1.3;}}else M.cmb=0;
   M.ctr=0;if(M.defQ===3&&M.mode!=='2p'){M.ctr=1;M.crit=0;M.cmb=0;dmg=QDMG[1]*w.mult*(.94+Math.random()*.12)*(ONL()?1.25:1);}
   dmg=Math.max(3,Math.round(dmg));M.seed=(Math.random()*1e9)|0;
@@ -785,7 +801,7 @@ function drawHUD(ctx,w,h,L){const top=(parseFloat(getComputedStyle(document.docu
     if(act){ctx.shadowColor='#fff';ctx.shadowBlur=16;}ctx.fillStyle=act?'#ffd23f':'#1a0d0a';ctx.beginPath();ctx.arc(x+S/2,top+S/2,S/2+4,0,7);ctx.fill();ctx.restore();
     ctx.drawImage(miniFace(f),x,top,S,S);
     const bx=right?x-10-bw:x+S+10;hpBar(ctx,bx,top+S*.52,bw,bh,f,right,act);txt(ctx,Math.ceil(f.hp)+'',right?bx+bw-8:bx+8,top+S*.52+bh/2+1,bh*1.05,'#fff','#1a0d0a',right?'right':'left');
-    txt(ctx,f.name.toUpperCase().slice(0,14),right?bx+bw:bx,top+S*.24,Math.max(18,S*.36),'#fff','#1a0d0a',right?'right':'left');});
+    txtFit(ctx,f.name.toUpperCase().slice(0,12)+(f.lv&&M.mode!=='2p'?' · LV'+f.lv:''),right?bx+bw:bx,top+S*.24,Math.max(18,S*.36),bw,'#fff','#1a0d0a',right?'right':'left');});
   txt(ctx,'VS',w/2,top+S*.5,S*.5,'#ffd23f','#1a0d0a');
   {const ph0=M.phase;if(!M.ended&&(ph0==='aim'||ph0==='roll'||ph0==='wait')&&M.mode!=='2p'){const me=M.turn===0,lab=me?'👋 YOUR SLAP':'🛡️ DODGE TIME',cw=Math.min(190,w*.46);ctx.save();ctx.fillStyle=me?'#e0182a':'#4361ee';ctx.strokeStyle='#1a0d0a';ctx.lineWidth=4;rr(ctx,w/2-cw/2,top+S*1.02,cw,30,15);ctx.fill();ctx.stroke();txt(ctx,lab,w/2,top+S*1.02+16,19,'#fff','#1a0d0a');ctx.restore();}
    else if(M.mode!=='2p'&&SV.streak>1)txt(ctx,'🔥'+SV.streak,w/2,top+S*1.05,S*.32,'#fff','#1a0d0a');}
@@ -975,7 +991,7 @@ function nset(p){if(NET.T)NET.T.setP(p);}
 function oppPeer(){if(!NET.T)return null;return NET.T.peers().find(p=>!p.isMe&&p.presence&&p.presence.o&&p.presence.o.c===NET.code&&!!p.presence.o.h!==NET.host)||null;}
 function netPeek(k,n){const o=oppPeer();const v=o&&o.presence[k];return v&&v.n===n&&v.m===NET.mid?v:null;}
 function netSend(k,v){nset({[k]:Object.assign({m:NET.mid},v)});}
-function myInfo(){const P=SV.faceP;return{c:NET.code,h:NET.host?1:0,n:(SV.name||'Player').slice(0,14),ph:SV.face?1:0,v:NET.myV,k:NET.chunks.length,p:SV.face&&P?[...P.e[0],...P.e[1],...P.m].map(x=>Math.round(x)):null};}
+function myInfo(){const P=SV.faceP;return{c:NET.code,h:NET.host?1:0,n:(SV.name||'Player').slice(0,14),ph:SV.face?1:0,v:NET.myV,k:NET.chunks.length,p:SV.face&&P?[...P.e[0],...P.e[1],...P.m].map(x=>Math.round(x)):null,s:(()=>{const F=fsInit();return[F.pw,F.rf,F.tg,F.lv];})()};}
 function packFace(){const c=mkC(96,120);c.getContext('2d').drawImage(ME.face,0,0,96,120);let q=.6,d=c.toDataURL('image/jpeg',q).split(',')[1];while(d.length>5200&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q).split(',')[1];}
   NET.chunks=[];for(let i=0;i<d.length;i+=1300)NET.chunks.push(d.slice(i,i+1300));NET.myV=(d.length.toString(36)+d.slice(-6)).replace(/[^a-z0-9]/gi,'')+(Date.now()%1e4);NET.ci=0;}
 function pumpFace(){const o=oppPeer();if(o&&o.presence.got===NET.myV){if(NET.ci>=0){NET.ci=-1;nset({fc:null});}return;}
@@ -985,7 +1001,7 @@ async function readOppFace(){const o=oppPeer();if(!o)return;const inf=o.presence
   const k=inf.k|0;if(!k||k>20)return;for(let i=0;i<k;i++)if(!B[i])return;if(NET.building===inf.v)return;NET.building=inf.v;
   const face=await faceFromDataURL('data:image/jpeg;base64,'+Array.from({length:k},(_,i)=>B[i]).join(''));NET.building='';if(!face)return;
   const p=Array.isArray(inf.p)&&inf.p.length===6?inf.p.map(v=>+v||0):null;
-  NET.opp=mkFighter({name:String(inf.n||'Friend').slice(0,14),face,photo:!!inf.ph,shirt:'#06d6a0',eyes:p?[[p[0],p[1]],[p[2],p[3]]]:null,mouth:p?[p[4],p[5]]:null,friend:1});NET.oppV=inf.v;
+  NET.opp=mkFighter({name:String(inf.n||'Friend').slice(0,14),face,photo:!!inf.ph,shirt:'#06d6a0',eyes:p?[[p[0],p[1]],[p[2],p[3]]]:null,mouth:p?[p[4],p[5]]:null,friend:1});NET.oppV=inf.v;{const S=Array.isArray(inf.s)?inf.s.map(v=>Math.max(0,Math.min(STATMAX,v|0))):[0,0,0,1];NET.opp.stat={pw:S[0],rf:S[1],tg:S[2]};NET.opp.lv=Math.max(1,(inf.s&&inf.s[3])|0||1);}
   nset({got:inf.v});sfx('ding');mpUI();}
 // ---- lobby ----
 async function netOpen(code,host){netLeave(true);NET.code=code;NET.host=host;NET.stage='connecting';mpUI();
@@ -1049,10 +1065,28 @@ function coachTick(){let id='',t='';const ph=M.phase,mine=M.mode!=='2p'&&M.turn=
     else if(ph==='aim'&&!mine&&M.sbBtn&&(tut.sab||0)<1){id='sab';t='🪰 Tap the fly to <b>SABOTAGE</b> him (once per match)';}
     else if(ph==='banner'&&M.curse&&(tut.curse||0)<1){id='curse';t='😵 Trap weapon! A hit with it messes up the next slap';}}
   if(id!==COACH_ON){if(COACH_ON&&tut[COACH_ON]!==undefined){}if(COACH_ON){tut[COACH_ON]=(tut[COACH_ON]||0)+1;save();}COACH_ON=id;const c=$('#coach');if(id){c.innerHTML=t;c.classList.add('on');sfx('tick',6);}else c.classList.remove('on');}}
+// ---- MY FIGHTER: level, XP, RPG stats (saved on the phone) ----
+const STATS=[{k:'pw',e:'💪',n:'POWER',d:'+3% slap damage'},{k:'rf',e:'⚡',n:'REFLEX',d:'Easier dodges & counters'},{k:'tg',e:'🛡️',n:'TOUGHNESS',d:'+4 max HP'}];
+const STATMAX=10;
+function fsInit(){if(!SV.fs)SV.fs={lv:1,xp:0,pts:0,pw:0,rf:0,tg:0};return SV.fs;}
+const xpNeed=lv=>100+60*(lv-1);
+function addXP(n){const F=fsInit();F.xp+=n;let up=0;while(F.xp>=xpNeed(F.lv)){F.xp-=xpNeed(F.lv);F.lv++;F.pts++;up++;}return up;}
+function statK(){return M.mode==='online'?.5:M.mode==='2p'?0:1;}
+const stOf=f=>f&&f.stat||{pw:0,rf:0,tg:0};
+function openFighter(){sfx('pop');const F=fsInit();$('#fgImg').src=miniFace(ME,200).toDataURL();$('#fgName').textContent=(SV.name||'No name yet');$('#fgLv').textContent='Lv.'+F.lv;
+  $('#fgXp').style.width=(F.xp/xpNeed(F.lv)*100)+'%';$('#fgXpT').textContent=F.xp+' / '+xpNeed(F.lv)+' XP';
+  $('#fgPts').innerHTML=F.pts?`⭐ <b>${F.pts}</b> point${F.pts>1?'s':''} to spend!`:'Win duels to level up and earn points';$('#fgPts').classList.toggle('hot',!!F.pts);
+  $('#fgStats').innerHTML=STATS.map(s=>`<div class="fst"><i>${s.e}</i><div><b>${s.n} <span>${F[s.k]}/${STATMAX}</span></b><em>${s.d}</em><div class="pips">${Array.from({length:STATMAX},(_,i)=>`<u class="${i<F[s.k]?'on':''}"></u>`).join('')}</div></div><button data-st="${s.k}" ${F.pts&&F[s.k]<STATMAX?'':'disabled'}>+</button></div>`).join('');
+  $('#fgPhoto').textContent=SV.face?'📸 Change my photo':'📸 Add my photo';ov('#ovFighter',true);}
+function backupSave(){const data=JSON.stringify({app:'slapme',v:1,t:Date.now(),sv:SV});const blob=new Blob([data],{type:'application/json'}),fn='slap-me-save.json';
+  const f=new File([blob],fn,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'My Slap Me fighter save'}).then(()=>toast('💾 Backup saved!'),()=>{});return;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();toast('💾 Backup file downloaded');}
+function backupLoad(file){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=='slapme'||!o.sv)throw 0;localStorage.setItem(SKEY,JSON.stringify(o.sv));toast('✅ Fighter restored!');setTimeout(()=>location.reload(),700);}catch(e){toast('❌ That is not a Slap Me backup file');}};r.readAsText(file);}
 
 // ===== SAVE / UI / LINKS / ADS =====
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const GAME_URL=(()=>{try{if(/^https?:/.test(location.protocol)&&!/claudeusercontent|claude\.ai|claudemcpcontent|localhost|127\.0\.0\.1/.test(location.host))return location.origin+location.pathname;}catch(e){}return'https://claude.ai/artifact/BNtdEUbt5kM8DX1quQup4G';})();
+const GAME_URL=(()=>{try{if(/^https?:/.test(location.protocol)&&!/claudeusercontent|claude\.ai|claudemcpcontent|localhost|127\.0\.0\.1/.test(location.host))return location.origin+location.pathname;}catch(e){}return'https://remykh.github.io/Slap-me/';})();
 const GAME_HOST=()=>GAME_URL.replace(/^https?:\/\//,'').replace(/\/$/,'').slice(0,34);
 const SKEY='gifle_v1';
 const SV=Object.assign({name:'',face:null,coins:0,owned:['main','tong','poisson','baguette'],matches:0,wins:0,streak:0,bestStreak:0,best:0,lvl:0,loops:0,
@@ -1068,11 +1102,12 @@ function dailyCheck(){const d=today();if(SV.daily.d!==d){let h=0;for(const c of 
 const dailyDef=()=>DAILY.find(x=>x.id===SV.daily.id)||DAILY[0];
 // ---- fighters ----
 let ME=null,OPP=null,NEXT={kind:'toon'};
-async function buildMe(){const face=await faceFromDataURL(SV.face);const P=face&&SV.faceP||{};ME=mkFighter({name:SV.name||'You',face:face||null,photo:!!face,toon:face?null:ME_TOON,shirt:'#ffb703',eyes:P.e,mouth:P.m,nose:P.n});}
+async function buildMe(){const face=await faceFromDataURL(SV.face);const P=face&&SV.faceP||{};ME=mkFighter({name:SV.name||'You',face:face||null,photo:!!face,toon:face?null:ME_TOON,shirt:'#ffb703',eyes:P.e,mouth:P.m,nose:P.n});const F=fsInit();ME.stat={pw:F.pw,rf:F.rf,tg:F.tg};ME.lv=F.lv;}
 async function buildOpp(){let o;
   if(NEXT.kind==='chal'&&SV.friends[NEXT.u]){const fr=SV.friends[NEXT.u];const face=await faceFromDataURL('data:image/jpeg;base64,'+fr.f);const P=fr.p?{e:[[fr.p[0],fr.p[1]],[fr.p[2],fr.p[3]]],m:[fr.p[4],fr.p[5]]}:{};o=mkFighter({name:fr.n,face,photo:!!face,skill:.5,shirt:'#06d6a0',friend:1,eyes:P.e,mouth:P.m});}
   else if(NEXT.kind==='friend'&&SV.ffFace){const face=await faceFromDataURL(SV.ffFace);const P=SV.ffP||{};o=mkFighter({name:SV.ffName||'My buddy',face,photo:!!face,skill:.45,shirt:'#06d6a0',friend:1,eyes:P.e,mouth:P.m,nose:P.n});}
   else{NEXT={kind:'toon'};const t=TOONS[SV.lvl%TOONS.length];o=mkFighter({name:t.name,toon:t,skill:Math.min(.97,t.skill+SV.loops*.1+leagueOf(SV.tro)*.05)});o.bio=t.bio;}
+  if(!o.lv)o.lv=Math.max(1,Math.round((o.skill||.45)*12+leagueOf(SV.tro)*2));
   rollAcc(o);OPP=o;renderHome();}
 const HOMEF=()=>OPP;
 // ---- screens ----
@@ -1087,7 +1122,7 @@ function renderHome(){if(!OPP)return;$('#coins').textContent=SV.coins;$('#streak
   $('#bSnd').textContent=SV.snd?'🔊':'🔇';$('#hBack').style.display=OPP.friend?'':'none';
   const LP=leagueProg(SV.tro);$('#lgE').textContent=LEAGUES[LP.i].e;$('#tro').textContent=SV.tro;$('#lgBar').style.width=(LP.p*100)+'%';
   const sk=OPP.skill||.5,st=diffStars(sk);$('#oppDiff').innerHTML='<i>DIFFICULTY</i> <b>'+'★'.repeat(st)+'</b><s>'+'★'.repeat(5-st)+'</s>';$('#oppRew').textContent='WIN +'+trophyDelta(true,OPP.friend?'friend':'solo',sk,false)+' 🏆';
-  $('#bdgN').textContent=SV.bdgNew?String(SV.bdgNew):'';$('#bFriend').classList.toggle('pulse',!SV.ffFace&&SV.matches>=1);}
+  $('#bdgN').textContent=SV.bdgNew?String(SV.bdgNew):'';const F=fsInit();$('#meLv').textContent=F.pts?'⭐'+F.pts:'Lv'+F.lv;$('#bFriend').classList.toggle('pulse',!SV.ffFace&&SV.matches>=1);}
 function goHome(){if(NEXT.kind==='toon'&&OPP&&!OPP.friend&&OPP.name!==TOONS[SV.lvl%TOONS.length].name){buildOpp();}if(NET.on&&M.mode==='online'&&NET.stage!=='lobby')netLeave(true);REPLAY.on=false;$('#replayTag').classList.remove('on');M.phase='home';resetHead();FX.p=[];FX.tx=[];FX.bursts=[];FX.stamp=null;FX.zt=1;FX.slow=0;FX.lines=0;FX.confetti=0;
   if(OPP){OPP.hp=100;OPP.marks=[];rollAcc(OPP);}$$('.ov').forEach(e=>e.classList.remove('on'));showOnly('home');renderHome();}
 // ---- play ----
@@ -1106,6 +1141,7 @@ function endMatch(){
     if(M.mode!=='solo')ST.friend=(ST.friend||0)+1;if(win&&M.f[0].hp>=M.f[0].max)ST.flaw=(ST.flaw||0)+1;if(win&&onl)ST.onl=(ST.onl||0)+1;
     const li0=leagueOf(SV.tro),td=trophyDelta(win,M.mode,M.f[1].skill,win&&M.f[0].hp>=M.f[0].max);SV.tro=Math.max(0,SV.tro+td);res.td=td;res.tro=SV.tro;res.li0=li0;res.li=leagueOf(SV.tro);
     if(res.li>li0){coins+=100*res.li;res.lup=1;}
+    res.xp=(win?60:25)+8*s.perfect+5*(s.ctr||0);res.lvup=addXP(res.xp);ME.lv=SV.fs.lv;
     res.brk=[['💥 Damage dealt',s.dmg]];if(s.perfect)res.brk.push(['⭐ Perfect slaps ×'+s.perfect,20*s.perfect]);if(win)res.brk.push(['🏆 Victory + HP left',100+M.f[0].hp]);
     if(win&&M.mode==='solo'){SV.lvl++;if(SV.lvl%TOONS.length===0)SV.loops++;}
     if(M.mode==='chal'){const fr=SV.friends[NEXT.u];res.chal={n:fr.n,s:fr.s,beat:score>fr.s};}
@@ -1123,6 +1159,7 @@ function showResults(){const r=M.res;M.phase='end';musStop();const me=M.f[0],op=
   const RT=$('#rTro');RT.style.display=r.two?'none':'';RT.classList.toggle('up2',!!r.lup);
   if(!r.two){const L0=leagueProg(r.tro-r.td),L1=leagueProg(r.tro),Lg=LEAGUES[L1.i];RT.innerHTML=`<div class="d ${r.td>0?'up':r.td<0?'dn':''}">${r.td>0?'+':''}${r.td} 🏆</div><div class="lgx"><span>${r.lup?'⬆️ NEW LEAGUE! ':''}${Lg.e} ${Lg.n} · ${r.tro} 🏆</span><i><em style="width:${(r.lup?0:L0.p)*100}%"></em></i><span style="opacity:.8">${L1.next?L1.left+' 🏆 to '+L1.next.e+' '+L1.next.n:'Top league!'}</span></div>`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const e=RT.querySelector('em');if(e)e.style.width=(L1.p*100)+'%';}));if(r.lup)setTimeout(()=>{sfx('fanfare');FX.confetti=3;},600);}
+  if(!r.two){const F=fsInit();$('#rXp').style.display='';$('#rXp').innerHTML=`<span>⭐ +${r.xp} XP</span><div class="xpb"><i style="width:${F.xp/xpNeed(F.lv)*100}%"></i></div><b>Lv.${F.lv}</b>`+(r.lvup?`<div class="lvup">🎉 LEVEL UP! +${r.lvup} stat point${r.lvup>1?'s':''} → tap MY FIGHTER</div>`:'');if(r.lvup)setTimeout(()=>sfx('fanfare'),1200);}else $('#rXp').style.display='none';
   $('#rBdg').innerHTML=(r.nb||[]).map(b=>`<div>🏅 BADGE: ${b.e} ${esc(b.n)} <span style="float:right">+${b.r} 🪙</span></div>`).join('');if(r.nb&&r.nb.length)setTimeout(()=>sfx('coin'),900);
   $('#rScore').style.display=r.two?'none':'';$('#rScore').innerHTML=r.two?'':`<b>${r.score}</b> pts${r.best?' <span class="new">NEW BEST!</span>':''}`;
   $('#rStats').style.display=r.two?'none':'';$('#rStats').innerHTML=r.two?'':r.brk.map(([a,b])=>`<div><span>${a}</span><b>+${b}</b></div>`).join('')+`<div class="tot"><span>= SCORE${r.best?' · NEW BEST!':''}</span><b>${r.score} pts</b></div><div><span>🪙 Coins earned</span><b style="color:#ffd23f">+${r.coins}</b></div>`;
@@ -1262,7 +1299,12 @@ const on=(id,f)=>$(id).addEventListener('click',e=>{auInit();f(e);});
 on('#bPlay',play);
 on('#bFriend',()=>openFace('friend',()=>{toast('😈 '+SV.ffName+' is ready to get slapped!');}));
 on('#bLink',()=>shareLink());
-on('#bMe',()=>openFace('me',()=>toast('📸 New face saved!')));
+on('#bMe',openFighter);
+on('#fgPhoto',()=>{ov('#ovFighter',false);openFace('me',()=>{toast('📸 Fighter updated!');openFighter();});});
+on('#fgRen',()=>{const n=prompt('Fighter name',SV.name||'');if(n!==null){SV.name=n.trim().slice(0,14);save();buildMe().then(()=>{renderHome();openFighter();});}});
+on('#fgSave',backupSave);$('#fgLoad').addEventListener('change',e=>{const f=e.target.files[0];if(f)backupLoad(f);e.target.value='';});
+$('#fgStats').addEventListener('click',e=>{const b=e.target.closest('button[data-st]');if(!b)return;const F=fsInit(),k=b.dataset.st;if(!F.pts||F[k]>=STATMAX)return;F.pts--;F[k]++;save();sfx('ding');sfx('coin');ME.stat={pw:F.pw,rf:F.rf,tg:F.tg};openFighter();renderHome();});
+on('#wlGo',()=>{ov('#ovWelcome',false);openFace('me',()=>{toast('🥊 Your fighter is ready!');openFighter();});});on('#wlSkip',()=>{ov('#ovWelcome',false);sfx('pop');});
 on('#mpOn',()=>{sfx('pop');if(!SV.face){const go=()=>{ov('#ov2p',true);mpView('mpOnline');};openFace('me',go,'Online, your friend slaps YOUR face 😏 Add your photo (or Cancel to play as a cartoon)',go);return;}mpView('mpOnline');});
 on('#mpLoc',()=>{sfx('pop');mpView('mpLocal');});on('#mpBack1',()=>mpView('mpChoose'));on('#mpBack2',()=>mpView('mpChoose'));
 on('#mpHost',()=>{auInit();sfx('pop');mpView('mpLobby');netOpen(mkCode(),true);});
@@ -1308,6 +1350,7 @@ async function boot(){dailyCheck();const oldFace=await upgradeFaces().catch(()=>
   await buildMe();await buildOpp();goHome();
   if(cu){const fr=SV.friends[cu];const f=mkFighter({name:fr.n,face:await faceFromDataURL(fr.f?'data:image/jpeg;base64,'+fr.f:null),photo:!!fr.f,toon:fr.f?null:TOONS[0],eyes:fr.p?[[fr.p[0],fr.p[1]],[fr.p[2],fr.p[3]]]:null,mouth:fr.p?[fr.p[4],fr.p[5]]:null});
     $('#chImg').src=miniFace(f,180).toDataURL();$('#chT').textContent=fr.n.toUpperCase()+' CHALLENGES YOU!';$('#chS').textContent=fr.s?('Their record this week: '+fr.s+' pts'):'Show them who\'s the Slap King';$('#chGo').textContent='👋 SLAP '+fr.n.toUpperCase();ov('#ovChal',true);}
+  if(!SV.face&&!SV.welcomed&&!cu&&!/[#&]room=/.test(location.hash)&&!/[?&]friend=1/.test(location.search)){SV.welcomed=1;save();$('#wlImg').src=miniFace(ME,160).toDataURL();setTimeout(()=>{if(!SV.face&&!document.querySelector('.ov.on')&&$('#home').classList.contains('on'))ov('#ovWelcome',true);},400);}
   if(oldFace&&!cu){setTimeout(()=>{toast('✨ New AI face fit! Re-upload your photo for a full-face head 📸');$('#bMe').classList.add('pulse');},900);}
   const rm=(location.hash||'').match(/[#&]room=([A-Za-z]{4})/);if(rm&&!cu){const code=rm[1].toUpperCase();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
     const join=()=>{ov('#ov2p',true);mpView('mpLobby');netOpen(code,false);};
