@@ -146,6 +146,15 @@ textarea{width:100%;height:90px;border-radius:12px;border:3px solid var(--ink);p
 .res{max-height:calc(100vh - var(--sat) - var(--sab) - 16px);overflow-y:auto;padding-bottom:0!important}
 .rbtn{position:sticky;bottom:0;width:calc(100% + 28px);margin:0 -14px;padding:10px 14px calc(10px + var(--sab));display:flex;flex-direction:column;align-items:center;gap:8px;background:linear-gradient(#ff8c0000,#ff8c00 18%);z-index:2}
 .rbtn .row2{display:flex}
+
+.frp{font-size:26px!important;padding:12px!important;background:linear-gradient(#2fd36b,#149a48)!important;box-shadow:0 6px 0 #0a5c2a,0 10px 20px #0006!important}
+@media (max-height:760px){#home .daily{display:none}}
+.wait{display:flex;flex-direction:column;align-items:center;gap:2px}.wait h3{margin:0;font-family:Bangers,Impact;font-weight:400;font-size:30px;text-align:center;letter-spacing:1px}
+.spin{font-size:40px;animation:sw 1.2s ease-in-out infinite}@keyframes sw{50%{transform:rotate(180deg) scale(1.1)}}
+.how{list-style:none;margin:0;padding:0;width:min(420px,100%);display:flex;flex-direction:column;gap:5px}.how li{background:#1a0d0a55;border-radius:12px;padding:7px 10px;font-weight:900;font-size:15px;display:flex;gap:10px;align-items:center}
+.how b{background:var(--y);color:#1a0d0a;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.wa{background:linear-gradient(#3ee07a,#1faa52)!important;text-decoration:none}
+#mpCodeL b{font-family:Bangers,Impact;font-size:20px;letter-spacing:3px;color:var(--y)}
 </style>
 </head>
 <body>
@@ -160,6 +169,7 @@ textarea{width:100%;height:90px;border-radius:12px;border:3px solid var(--ink);p
     <div class="opp"><span id="oppTag"></span><b id="oppName"></b><em id="oppBio"></em><div class="oppx"><span id="oppDiff"></span><span id="oppRew"></span></div><button id="hBack" class="mini">✕ back to the regulars</button></div>
     <div class="daily"><span>🎯 DAILY</span><em id="dailyT"></em><div class="bar"><i id="dailyBar"></i></div></div>
     <button id="bPlay" class="big play">👋 SLAP</button>
+    <button id="bFriendPlay" class="big frp">👥 PLAY WITH A FRIEND</button>
   </div>
 </div>
 <div id="hud" class="scr"><button id="bQuit" class="ic quit">✕</button><div id="coach"></div></div>
@@ -195,10 +205,14 @@ textarea{width:100%;height:90px;border-radius:12px;border:3px solid var(--ink);p
     <p class="sub">Got a code from a friend?</p>
     <div class="mprow"><input id="mpCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="mpJoin" class="mid g">JOIN ▶</button></div>
     <button id="mpBack1" class="mid s">◀ Back</button></div>
-  <div id="mpLobby" class="mpc" hidden><p class="sub" id="mpStep"></p><div id="mpCodeBig" class="mpcode"></div>
-    <button id="mpShare" class="mid g">📲 SEND THE CODE</button>
+  <div id="mpLobby" class="mpc" hidden>
+    <div class="wait"><div class="spin" id="mpSpin">⏳</div><h3 id="mpStep"></h3></div>
+    <ol class="how" id="mpHow"><li><b>1</b> Send the link to your friend</li><li><b>2</b> Your friend taps the link</li><li><b>3</b> The duel starts by itself 👋</li></ol>
+    <button id="mpShare" class="big g">📲 SEND THE LINK</button>
+    <div class="mprow" id="mpRow"><a id="mpWa" class="mid wa" target="_blank" rel="noopener">💬 WhatsApp</a><button id="mpCopy" class="mid">📋 Copy link</button></div>
     <div class="vs2"><div class="slot"><img id="mpA" alt=""><span id="mpAn"></span></div><b>VS</b><div class="slot" id="mpBs"><img id="mpB" alt=""><span id="mpBn"></span></div></div>
-    <p id="mpMsg" class="hint"></p><button id="mpCancel" class="mid s">✕ Leave the room</button></div>
+    <p id="mpMsg" class="hint"></p><p class="tiny" id="mpCodeL">Friend next to you? Room code: <b id="mpCodeBig"></b></p>
+    <div class="mprow"><button id="mpCancel" class="mid s">✕ Cancel</button><button id="mpLocal2" class="mid s">🤝 Same phone</button></div></div>
   <div id="mpLocal" class="mpc" hidden><p class="sub">On this phone. Take turns slapping each other.</p>
     <div class="vs2"><button id="p2a" class="slot"><img alt=""><span></span></button><b>VS</b><button id="p2b" class="slot"><img alt=""><span></span></button></div>
     <button id="p2go" class="big">👋 LET'S GO</button><button id="mpBack2" class="mid s">◀ Back</button></div>
@@ -1230,10 +1244,13 @@ $('#peCancel').addEventListener('click',()=>{ov('#ovFace',false);sfx('pop');PE.t
 const P2={a:null,b:null};
 function open2p(){sfx('pop');mpView(NET.on?'mpLobby':'mpChoose');P2.a=P2.a||{face:ME.face,name:SV.name||'Player 1',photo:!!SV.face,P:SV.faceP};P2.b=P2.b||null;ov('#ov2p',true);}
 function mpView(id){['mpChoose','mpOnline','mpLobby','mpLocal'].forEach(k=>$('#'+k).hidden=k!==id);if(id==='mpLocal')draw2p();if(id==='mpLobby')mpUI();}
+function inviteText(){return`👋 ${SV.name||'Your friend'} challenges you: SLAP ME IF YOU CAN! Tap to join the duel 👉 ${GAME_URL}#room=${NET.code}`;}
 function mpUI(err){const L=$('#mpLobby');if(!L)return;if(err){mpView('mpOnline');toast(err);$('#mpMsg').textContent=err;return;}
-  const st=NET.stage,host=NET.host,opp=NET.opp;$('#mpCodeBig').textContent=NET.code||'····';$('#mpShare').style.display=host&&!opp?'':'none';
-  $('#mpStep').innerHTML=st==='connecting'?'⏳ Connecting…':host?(opp?'✅ Your friend is here!':'<b>②</b> Send this code to your friend'):(opp?'✅ Connected!':'⏳ Looking for room…');
-  $('#mpA').src=miniFace(ME,96).toDataURL();$('#mpAn').textContent=(SV.name||'You')+' (you)';
+  const st=NET.stage,host=NET.host,opp=NET.opp,inv=host&&!opp&&st!=='off';$('#mpCodeBig').textContent=NET.code||'····';
+  ['#mpShare','#mpRow','#mpHow'].forEach(k=>$(k).style.display=inv?'':'none');$('#mpSpin').textContent=opp?'🔥':'⏳';
+  if(inv)$('#mpWa').href='https://wa.me/?text='+encodeURIComponent(inviteText());
+  $('#mpStep').innerHTML=st==='connecting'?'Creating the duel…':host?(opp?'✅ '+esc(opp.name)+' is here!':'Waiting for your friend…'):(opp?'✅ Connected!':'Joining your friend…');
+  $('#mpA').src=miniFace(ME,96).toDataURL();$('#mpAn').textContent=SV.name?SV.name+' (you)':'You';
   $('#mpBn').textContent=opp?opp.name:'Waiting…';$('#mpBs').classList.toggle('empty',!opp);$('#mpB').src=opp?miniFace(opp,96).toDataURL():$('#mpA').src;
   $('#mpMsg').textContent=st==='connecting'?'':opp?'🔥 The duel starts now…':host?'The duel starts by itself when they join.':'Waiting for the room owner… (keep this screen open)';}
 function draw2p(){const set=(id,p)=>{const f=mkFighter({name:p?p.name:'?',face:p?p.face:null,photo:p&&p.photo,toon:p?null:TOONS[0],eyes:p&&p.P&&p.P.e,mouth:p&&p.P&&p.P.m});$(id+' img').src=miniFace(f,140).toDataURL();$(id+' span').textContent=p?p.name:'+ Photo';$(id).classList.toggle('empty',!p);};set('#p2a',P2.a);set('#p2b',P2.b);}
@@ -1252,9 +1269,17 @@ on('#mpHost',()=>{auInit();sfx('pop');mpView('mpLobby');netOpen(mkCode(),true);}
 on('#mpJoin',()=>{auInit();const c=($('#mpCode').value||'').toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){toast('Type the 4-letter code');$('#mpCode').focus();return;}sfx('pop');mpView('mpLobby');netOpen(c,false);});
 $('#mpCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('#mpJoin').click();});
 on('#mpCancel',()=>{sfx('pop');netLeave();mpView('mpOnline');});
-on('#mpShare',()=>{const t=`👋 ${SV.name||'Your friend'} wants to SLAP YOUR FACE! Tap to join the duel 👉 ${GAME_URL}#room=${NET.code}\n(or open the game → Play a friend → Online → code ${NET.code})`;
-  if(navigator.share){navigator.share({text:t}).catch(()=>{});return;}shareBox(t);});
-on('#bShop',openShop);on('#bBoard',openBoard);on('#bBadges',()=>{SV.bdgNew=0;save();renderHome();openBadges();});on('#bLeague',openLeagues);on('#b2p',open2p);
+on('#mpShare',()=>{sendInvite();});
+on('#mpCopy',()=>{const t=inviteText();const ok=()=>toast('📋 Link copied! Paste it to your friend');try{navigator.clipboard.writeText(t).then(ok,()=>shareBox(t));}catch(e){shareBox(t);}});
+on('#mpLocal2',()=>{netLeave(true);mpView('mpLocal');});
+function sendInvite(){const t=inviteText();if(navigator.share){navigator.share({text:t}).catch(()=>{});return;}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
+const SELFHOST=!/__GAME_URL__|claude\.ai/.test(GAME_URL)||/[?&]bc\b/.test(location.search);
+const PUBLIC_URL='https://remykh.github.io/Slap-me/';
+function friendPlay(){auInit();sfx('pop');
+  if(!SELFHOST){toast('👥 Opening the public game site…');try{window.open(PUBLIC_URL+'?friend=1','_blank');}catch(e){}return;}
+  const code=mkCode();NET.code=code;ov('#ov2p',true);mpView('mpLobby');netOpen(code,true);sendInvite();}
+on('#bFriendPlay',friendPlay);
+on('#bShop',openShop);on('#bBoard',openBoard);on('#bBadges',()=>{SV.bdgNew=0;save();renderHome();openBadges();});on('#bLeague',openLeagues);on('#b2p',friendPlay);
 on('#hBack',()=>{NEXT={kind:'toon'};buildOpp();sfx('pop');});
 on('#bSnd',()=>{SV.snd=SV.snd?0:1;auSetOn(!!SV.snd);save();renderHome();if(SV.snd){sfx('pop');musStart();}else musStop();});
 on('#bQuit',()=>{sfx('pop');goHome();});
@@ -1286,7 +1311,8 @@ async function boot(){dailyCheck();const oldFace=await upgradeFaces().catch(()=>
   if(oldFace&&!cu){setTimeout(()=>{toast('✨ New AI face fit! Re-upload your photo for a full-face head 📸');$('#bMe').classList.add('pulse');},900);}
   const rm=(location.hash||'').match(/[#&]room=([A-Za-z]{4})/);if(rm&&!cu){const code=rm[1].toUpperCase();try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
     const join=()=>{ov('#ov2p',true);mpView('mpLobby');netOpen(code,false);};
-    if(SV.face)join();else openFace('me',join,'😈 Your friend wants to slap you! Add your face (or Cancel to play as a cartoon)',join);}
+    join();}
+  else if(/[?&]friend=1/.test(location.search)){setTimeout(()=>{const code=mkCode();NET.code=code;ov('#ov2p',true);mpView('mpLobby');netOpen(code,true);},300);}
   requestAnimationFrame(frame);const cn=navigator.connection;if(!cn||(!cn.saveData&&!/2g|3g/.test(cn.effectiveType||'')))setTimeout(()=>{try{faWorker().catch(()=>{});}catch(e){}},2500);
   try{document.fonts&&document.fonts.load('40px Bangers').then(()=>{for(const k in EMO_CACHE)delete EMO_CACHE[k];TOONS.forEach(()=>{});});}catch(e){}
   window.__T={M,HD,FX,SV,step,onTap,startMatch,applySab,ME:()=>ME,OPP:()=>OPP,play,REPLAY,goHome,gaugeVal,qualOf,buildOpp,showResults,shareLink,challengeURL,openFace,peLoad};}
