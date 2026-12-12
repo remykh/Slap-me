@@ -254,10 +254,12 @@ function auInit(){
     try{AU.rec=C.createMediaStreamDestination();comp.connect(AU.rec);}catch(e){AU.rec=null;}
     const n=C.createBuffer(1,C.sampleRate,C.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.nb=n;
     // iOS mute switch trick
-    const a=document.createElement('audio');a.setAttribute('playsinline','');a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';a.loop=false;a.play&&a.play().catch(()=>{});
+    const a=document.createElement('audio');a.setAttribute('playsinline','');a.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';a.loop=false;AU.sil=a;a.play&&a.play().catch(()=>{});
     if(C.state!=='running')C.resume().catch(()=>{});
   }catch(e){AU.ctx=null;}
 }
+// back from another app: Safari leaves the audio 'suspended'/'interrupted' until a tap resumes it
+function auWake(){const C=AU.ctx;if(!C)return;if(C.state!=='running'){try{C.resume().catch(()=>{});}catch(e){}try{AU.sil&&AU.sil.play().catch(()=>{});}catch(e){}}}
 function auSetOn(v){AU.on=v;if(AU.master)AU.master.gain.value=v?0.9:0;}
 const T0=()=>AU.ctx.currentTime;
 function env(g,t,a,peak,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d);}
@@ -307,12 +309,38 @@ const MUS={on:false,next:0,step:0,timer:null,tempo:118};
 function musStart(){if(!AU.ctx||MUS.on)return;MUS.on=true;MUS.next=T0()+.05;MUS.step=0;MUS.timer=setInterval(musTick,60);}
 function musStop(){MUS.on=false;clearInterval(MUS.timer);}
 const BASS=[43,0,43,0,46,0,48,0,43,0,43,0,41,0,46,0];
-function musTick(){if(!AU.ctx||!AU.on)return;const sp=60/MUS.tempo/2;while(MUS.next<T0()+.25){const t=MUS.next,s=MUS.step%16;
+function musTick(){if(!AU.ctx||!AU.on||AU.ctx.state!=='running')return;const sp=60/MUS.tempo/2;if(MUS.next<T0()-.1)MUS.next=T0()+.05;while(MUS.next<T0()+.25){const t=MUS.next,s=MUS.step%16;
   if(s%4==0){osc('sine',120,t,.12,.22,{to:45});}
   if(s%4==2)noise(t,.03,.06,'highpass',6000);
   if(s==4||s==12)noise(t,.09,.12,'bandpass',1800,{q:.8});
   const b=BASS[s];if(b){const f=440*Math.pow(2,(b-69)/12);osc('square',f,t,sp*.9,.05,{lp:600});}
   MUS.next+=sp;MUS.step++;}}
+
+// ===== MANGA VOICE: every special move is shouted with an over-the-top Japanese anime accent =====
+// Uses the phone's own text-to-speech: a Japanese voice reading katakana gives the real accent
+// ("アムステルダム" -> "A-mu-su-te-ru-da-mu!"). Without a Japanese voice, romaji is read instead.
+const VO={ok:!!(window.speechSynthesis&&window.SpeechSynthesisUtterance),v:null,ja:false,last:0,unl:false};
+const VOL={
+  main:['パーフェクト・ビンタァ！','Paafekuto bintaaa!'],
+  tong:['フリップ・フロップゥ！','Furippu furoppuu!'],poisson:['フィッシュ・アタックゥ！','Fisshu atakkuu!'],
+  baguette:['バゲット・パリィ！','Bagetto Parii!'],pizza:['ピッツァ・ナポリィ！','Pittsa Naporii!'],
+  chaussette:['ソックス・ボンバァー！','Sokkusu bonbaaa!'],poulpe:['タコ・タコ・パンチ！','Tako tako panchi!'],
+  poele:['フライパン・ストライク！','Furaipan sutoraiku!'],guitare:['ギター・ソロォー！','Gitaa sorooo!'],
+  geante:['ジャイアント・ハンドォ！','Jaianto handooo!'],
+  perfect:['パーフェクトォ！','Paafekutooo!'],ctr:['カウンター・アムステルダム！','Kauntaa Amusuterudamu!'],
+  r2:['ラリー・パリィ！','Rarii Parii!'],r3:['ラリー・ドバァイ！','Rarii Dobaai!'],r4:['ラリー・トーキョー！','Rarii Tookyooo!'],
+  r5:['ラリー・ニューヨーク！','Rarii Nyuuyooku!'],r6:['ファイナル・アムステルダム！','Fainaru Amusuterudamu!'],
+  spin:['ヘッド・スピィン！','Heddo supiin!'],dbl:['ダブル・スラップ！','Daburu surappu!'],tpl:['トリプル・スラップ！','Toripuru surappu!'],
+  ko:['ノック・アウトォォ！','Nokku autooo!'],sab:['サボタージュ！','Sabotaaju!'],dodge:['マトリックス！','Matorikkusu!']};
+function voPick(){if(!VO.ok)return;let L=[];try{L=speechSynthesis.getVoices()||[];}catch(e){}
+  const ja=L.filter(v=>/^ja/i.test(v.lang||'')),pref=['Kyoko','O-ren','Otoya','Hattori','Google 日本語','Nanami','Haruka'];
+  VO.v=ja.find(v=>pref.some(p=>(v.name||'').includes(p)))||ja[0]||null;VO.ja=!!VO.v;}
+if(VO.ok){voPick();try{speechSynthesis.addEventListener('voiceschanged',voPick);}catch(e){try{speechSynthesis.onvoiceschanged=voPick;}catch(_){}}}
+function voUnlock(){if(!VO.ok||VO.unl)return;VO.unl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);}catch(e){}voPick();}
+function shout(k,o={}){const l=VOL[k];if(!VO.ok||!l||!AU.on||(typeof SV!=='undefined'&&!SV.snd)||(typeof REPLAY!=='undefined'&&REPLAY.on))return;
+  const n=performance.now();if(!o.force&&n-VO.last<700)return;VO.last=n;VO.lastK=k;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(VO.ja?l[0]:l[1]);try{if(VO.v)u.voice=VO.v;}catch(e){}u.lang=VO.ja?'ja-JP':'en-US';
+    u.pitch=o.pitch||1.7;u.rate=o.rate||1.12;u.volume=1;speechSynthesis.speak(u);}catch(e){}}
 
 // ===== FACES: cartoon defaults, photo faces, head composition =====
 const FW=240,FH=300,OV={cx:120,cy:150,rx:112,ry:146},EYE=[[84,134],[156,134]],MOUTH=[120,216];
@@ -559,7 +587,7 @@ function onTap(){
     if(ONL()){netSend('t',{n:M.turnNo,w:M.weapon.id,q});M.defQ=-1;setPhase('wait');return;}
     startSwing();}
 }
-function applySab(k,by){M.sab={k,t:GT,by};M.sabN=(M.sabN||0)+1;const K=SABK[k];FX.tx.push({txt:K.e+' '+K.n,x:0,y:0,gauge:1,t:0,life:1.4,size:38,col:'#ff6bd6',rot:-.05});sfx(k==='fly'?'stink':'squish');sfx('boing');}
+function applySab(k,by){M.sab={k,t:GT,by};shout('sab',{force:1});M.sabN=(M.sabN||0)+1;const K=SABK[k];FX.tx.push({txt:K.e+' '+K.n,x:0,y:0,gauge:1,t:0,life:1.4,size:38,col:'#ff6bd6',rot:-.05});sfx(k==='fly'?'stink':'squish');sfx('boing');}
 function canSab(){const D=M.dz;return M.phase==='aim'&&!humanAtt()&&M.mode!=='2p'&&!M.sabUsed[0]&&D&&!D.done&&!D.on&&(!ONL()||D.sig===Infinity);}
 function doSab(){if(!canSab())return;M.sabUsed[0]=1;M.stats.sab++;const k=Math.random()<.5?'fly':'foam',K=SABK[k],a=attacker();
   if(ONL())netSend('sb',{n:M.turnNo,k});else{M.cpuQ=M.cpuQ===3?1:Math.max(0,M.cpuQ-1);if(M.dz.sig<M.pt+.6)M.dz.sig=M.pt+.6;}
@@ -583,6 +611,7 @@ function startSwing(G){
   M.snap={hp:[M.f[0].hp,M.f[1].hp],marks:[M.f[0].marks.slice(),M.f[1].marks.slice()],turn:M.turn,weapon:w,side:M.side,q:M.q,defQ:M.defQ,dmg,seed:M.seed,turnNo:M.turnNo,crit:M.crit,cmb:M.cmb,ctr:M.ctr};
   if(M.ctr){startCtr();return;}
   setPhase('swing');M.sw=0;sfx('whoosh',.3,.4);
+  {const wid=M.weapon.id;if(M.q===3)shout(wid==='main'?'main':(Math.random()<.5?'perfect':wid),{force:1});else if(wid!=='main'&&M.q>=1)shout(wid);}
 }
 function impact(){
   SEED=M.seed;const v=victim(),w=M.weapon,s=M.side,q=M.q,dmg=M.dmg,e=clamp(dmg/42,.25,1.35);
@@ -630,6 +659,7 @@ function impact(){
   if(w.fx==='notes')add('emo',6,()=>({e:pick(['🎵','🎶']),s:RR(28,40),g:-100,vy:RR(-260,-100),life:1.4}));
   if(w.fx==='egg')add('emo',1,()=>({e:'🍳',s:40,vy:-700,vx:RR(-100,100)}));
   if(ko)say('ko',rnd,1);else say(q===0&&humanAtt()?'miss':e>.8?'big':'hit',rnd,.7);
+  if(M.cmb>=2&&!rep)shout(M.cmb>=3?'tpl':'dbl',{force:1});else if(M.crit&&!rep)shout('spin',{force:1});
   if(M.cmb>=2){FX.tx.push({txt:['','','DOUBLE SLAP!','TRIPLE SLAP!','UNSTOPPABLE!!'][Math.min(4,M.cmb)],x:0,y:-HH*.4,t:0,life:1.3,size:44,col:'#ffd23f',stroke:'#e0182a',rot:-.08,burst:1});}
   if(M.crit){HD.spinT=1;HD.va=-s*34;FX.tx.push({txt:'🌀 HEAD SPIN! x1.3',x:0,y:-HH*.25,t:0,life:1.3,size:38,col:'#7cf',stroke:'#1a0d0a',rot:.06});sfx('slideUp');}
   // camera
@@ -699,7 +729,7 @@ function update(dtReal){
     else{const h=netPeek('h',M.turnNo);if(h)startSwing(h);}}
   else if(ph==='swing'){M.sw+=dt;if(M.sw>=.36&&!M.hit){M.hit=true;impact();}}
   else if(ph==='impact'){
-    if(M.ended&&!REPLAY.on){M.koR=(M.koR||0)+dtReal;if(M.koR>.45&&!FX.stamp){FX.stamp={t:0};sfx('ko');}
+    if(M.ended&&!REPLAY.on){M.koR=(M.koR||0)+dtReal;if(M.koR>.45&&!FX.stamp){FX.stamp={t:0};sfx('ko');shout('ko',{force:1,pitch:1.25,rate:.85});}
       if(M.koR>2.5&&!M.endQueued){M.endQueued=true;endMatch();}}
     else if(!M.ended&&M.pt>.9){M.turn=1-M.turn;beginTurn();}
   }
@@ -932,7 +962,7 @@ CV.addEventListener('pointerdown',e=>{auInit();if(M.phase==='home'){const L=LY(W
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();auInit();onTap();}});
 
 // ---- RALLY (counter the counter) ----
-function startCtr(){setPhase('ctr');resetHead();const L=M.ctr;FX.zt=1.22+.04*Math.min(L,5);FX.lines=1;sfx('perfect');sfx('slideUp');FX.flash=.5+.08*L;FX.flashC=L>=2?'#fff0a0':'#c8fff0';if(L>=2){FX.shake=Math.max(FX.shake,8+4*L);sfx('ooh');}
+function startCtr(){setPhase('ctr');resetHead();const L=M.ctr;shout(L>=2?'r'+Math.min(L,6):'ctr',{force:1,pitch:1.6+.06*Math.min(L,5),rate:1.1+.04*L});FX.zt=1.22+.04*Math.min(L,5);FX.lines=1;sfx('perfect');sfx('slideUp');FX.flash=.5+.08*L;FX.flashC=L>=2?'#fff0a0':'#c8fff0';if(L>=2){FX.shake=Math.max(FX.shake,8+4*L);sfx('ooh');}
   M.snap&&(M.snap.ctr=L,M.snap.dmg=M.dmg);
   M.rz=null;if(M.mode==='2p'||L>=RMAX)return;const v=victim(),who=v===M.f[0]?'me':ONL()?'net':'cpu';
   const Z={who,L,win:RWIN(L),sig:.5+Math.random()*.45,on:false,sigT:0,done:false,ok:false,end:0};
@@ -1025,7 +1055,54 @@ function tPeer(code,asHost){return new Promise(res=>{if(!window.Peer)return res(
   if(asHost){pe=new window.Peer(hid,o);pe.on('open',()=>fin(T));pe.on('error',e=>{if(!done)fin(e&&e.type==='unavailable-id'?'taken':null);});pe.on('connection',c=>{if(conn)try{conn.close();}catch(e){}wire(c);});}
   else{pe=new window.Peer(o);pe.on('error',e=>{if(!done)fin(e&&e.type==='peer-unavailable'?'nohost':null);});pe.on('open',()=>{const c=pe.connect(hid,{reliable:true,serialization:'json'});wire(c);const to=setTimeout(()=>fin('nohost'),9000);c.on('open',()=>{clearTimeout(to);fin(T);});});}
   setTimeout(()=>fin(null),12000);});}
-async function connectNet(code,asHost){if(/[?&]bc\b/.test(location.search))return tBC(code);const r=await tRoom(code);if(r)return r;if(window.Peer)return await tPeer(code,asHost);return null;}
+// ---- RELAY transport (self-hosted): public MQTT-over-WebSocket brokers + PeerJS, all at once.
+// Each phone publishes its whole presence as ONE retained, encrypted message: a friend who opens the link
+// while you are still in WhatsApp still finds the room, and the duel starts as soon as you come back.
+const MQ_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const u8=s=>new TextEncoder().encode(s),hexB=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+function mqStr(s){const b=u8(s);return[b.length>>8,b.length&255,...b];}
+function mqPkt(h,body){const L=[];let n=body.length;do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;L.push(d);}while(n>0);const o=new Uint8Array(1+L.length+body.length);o[0]=h;o.set(L,1);o.set(body,1+L.length);return o;}
+function mqConn(url,topicSub,onMsg,onUp){const S={ws:null,up:false,dead:false,back:1000,pid:1,ping:0,buf:new Uint8Array(0),url};
+  const open=()=>{if(S.dead)return;let ws;try{ws=new WebSocket(url,'mqtt');}catch(e){retry();return;}S.ws=ws;ws.binaryType='arraybuffer';
+    ws.onopen=()=>{const cid='sm'+Math.random().toString(36).slice(2,12);ws.send(mqPkt(0x10,new Uint8Array([...mqStr('MQTT'),4,2,0,40,...mqStr(cid)])));};
+    ws.onmessage=e=>{const a=new Uint8Array(e.data),b=new Uint8Array(S.buf.length+a.length);b.set(S.buf);b.set(a,S.buf.length);S.buf=b;
+      while(S.buf.length>=2){let m=1,n=0,i=1,d;do{if(i>=S.buf.length)return;d=S.buf[i++];n+=(d&127)*m;m*=128;}while(d&128);if(S.buf.length<i+n)return;
+        const h=S.buf[0],body=S.buf.slice(i,i+n);S.buf=S.buf.slice(i+n);const ty=h>>4;
+        if(ty===2){if(body[1]!==0){try{ws.close();}catch(e){}return;}S.up=true;S.back=1000;ws.send(mqPkt(0x82,new Uint8Array([0,S.pid++&255||1,...mqStr(topicSub),0])));clearInterval(S.ping);S.ping=setInterval(()=>{try{ws.readyState===1&&ws.send(new Uint8Array([0xC0,0]));}catch(e){}},20000);onUp&&onUp(S);}
+        else if(ty===3){const tl=(body[0]<<8)|body[1];let p=2+tl;if((h>>1)&3)p+=2;const pl=body.slice(p);if(pl.length)onMsg(pl);}}};
+    ws.onclose=ws.onerror=()=>{if(S.ws!==ws)return;S.up=false;S.ws=null;clearInterval(S.ping);retry();};};
+  const retry=()=>{if(S.dead)return;clearTimeout(S.rt);S.rt=setTimeout(open,S.back);S.back=Math.min(8000,S.back*2);};
+  S.send=(topic,payload)=>{if(!S.up||!S.ws||S.ws.readyState!==1)return false;try{S.ws.send(mqPkt(0x31,new Uint8Array([...mqStr(topic),...payload])));return true;}catch(e){return false;}};
+  S.kick=()=>{if(!S.ws&&!S.dead){clearTimeout(S.rt);S.back=1000;open();}};
+  S.close=()=>{S.dead=true;clearTimeout(S.rt);clearInterval(S.ping);try{S.ws&&S.ws.close();}catch(e){}};open();return S;}
+async function tRelay(code,asHost){const C=String(code).toUpperCase(),M=mkMirror(),me=asHost?'h':'g',them=asHost?'g':'h';
+  const sub=window.crypto&&crypto.subtle;let key=null,tb='slapme/v2/'+C;
+  try{if(sub){tb='slapme/v2/'+hexB(await sub.digest('SHA-256',u8('slapme-topic|'+C))).slice(0,24);key=await sub.importKey('raw',await sub.digest('SHA-256',u8('slapme-key|'+C)),'AES-GCM',false,['encrypt','decrypt']);}}catch(e){key=null;}
+  const enc=async s=>{if(!key)return u8(s);const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await sub.encrypt({name:'AES-GCM',iv},key,u8(s))),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o;};
+  const dec=async b=>{if(!key)return new TextDecoder().decode(b);return new TextDecoder().decode(await sub.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)));};
+  let lastS=0,oS=0,oSeen=0,dirty=true,closed=false,sending=false;const other={};
+  const onMsg=async b=>{let d;try{d=JSON.parse(await dec(b instanceof Uint8Array?b:new Uint8Array(b)));}catch(e){return;}
+    if(!d||d.r!==them||!(d.s>oS)||Date.now()-d.ts>30*60e3)return;oS=d.s;oSeen=Date.now();for(const k in other)delete other[k];Object.assign(other,d.p||{});M.fire();};
+  const brokers=(window.SLAP_MQTT||MQ_BROKERS).map(u=>mqConn(u,tb+'/'+them,onMsg,()=>{dirty=true;}));
+  // PeerJS as an extra path (direct, no server in the middle when it works)
+  let pe=null,pc=null;const hid='slapme-'+C.toLowerCase()+'-h';
+  const wirePc=c=>{c.on('data',x=>{if(x&&x.b)onMsg(Uint8Array.from(atob(x.b),ch=>ch.charCodeAt(0)));});c.on('open',()=>{pc=c;dirty=true;});const g=()=>{if(pc===c)pc=null;};c.on('close',g);c.on('error',g);};
+  const peerUp=()=>{if(closed||!window.Peer)return;try{const o={debug:0};if(window.SLAP_PEER)Object.assign(o,window.SLAP_PEER);
+    pe=asHost?new window.Peer(hid,o):new window.Peer(o);
+    pe.on('error',e=>{const t=e&&e.type;if(t==='unavailable-id'||t==='network'||t==='server-error'||t==='socket-error'){try{pe.destroy();}catch(_){}pe=null;setTimeout(peerUp,5000);}});
+    pe.on('disconnected',()=>{setTimeout(()=>{try{pe&&!pe.destroyed&&pe.reconnect();}catch(_){}},1000);});
+    if(asHost)pe.on('connection',c=>{wirePc(c);});else pe.on('open',()=>{});}catch(e){pe=null;}};
+  peerUp();const peerTry=setInterval(()=>{if(closed||asHost||pc||!pe||pe.disconnected||pe.destroyed)return;try{wirePc(pe.connect(hid,{reliable:true,serialization:'json'}));}catch(e){}},4000);
+  const push=async()=>{if(sending||closed)return;sending=true;dirty=false;try{lastS=Math.max(Date.now(),lastS+1);const b=await enc(JSON.stringify({r:me,s:lastS,ts:Date.now(),p:M.mine}));
+      brokers.forEach(x=>x.send(tb+'/'+me,b));if(pc&&pc.open){let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));try{pc.send({b:btoa(s)});}catch(e){}}}finally{sending=false;}};
+  let hbT=0;const iv=setInterval(()=>{if(closed)return;const n=Date.now();if(dirty||(!document.hidden&&n-hbT>2000)){hbT=n;push();}},100);
+  const vis=()=>{if(!document.hidden){brokers.forEach(x=>x.kick());try{pe&&pe.disconnected&&!pe.destroyed&&pe.reconnect();}catch(e){}dirty=true;}};document.addEventListener('visibilitychange',vis);window.addEventListener('online',vis);window.addEventListener('pageshow',vis);
+  return{kind:'relay',setP(p){for(const k in p){M.mine[k]=p[k]===null?undefined:p[k];}dirty=true;},
+    peers:()=>{const L=[{peer:'me',presence:M.mine,isMe:true}];const age=Date.now()-oSeen;if(oSeen&&(age<25000||NET.stage==='lobby'||NET.stage==='connecting'))L.push({peer:'o1',presence:other,isMe:false,age});return L;},
+    links:()=>brokers.filter(x=>x.up).length+(pc&&pc.open?1:0),
+    onChange(fn){M.cbs.push(fn);},
+    close(){M.mine={};push().finally(()=>{closed=true;setTimeout(()=>{brokers.forEach(x=>x.close());try{pe&&pe.destroy();}catch(e){}},300);});clearInterval(iv);clearInterval(peerTry);document.removeEventListener('visibilitychange',vis);window.removeEventListener('online',vis);window.removeEventListener('pageshow',vis);}};}
+async function connectNet(code,asHost){if(/[?&]bc\b/.test(location.search))return tBC(code);const r=await tRoom(code);if(r)return r;if(window.WebSocket&&!/[?&]nomq\b/.test(location.search))return await tRelay(code,asHost);if(window.Peer)return await tPeer(code,asHost);return null;}
 // ---- presence helpers ----
 function nset(p){if(NET.T)NET.T.setP(p);}
 function oppPeer(){if(!NET.T)return null;return NET.T.peers().find(p=>!p.isMe&&p.presence&&p.presence.o&&p.presence.o.c===NET.code&&!!p.presence.o.h!==NET.host)||null;}
@@ -1331,7 +1408,7 @@ function mpUI(err){const L=$('#mpLobby');if(!L)return;if(err){mpView('mpOnline')
   $('#mpStep').innerHTML=st==='connecting'?'Creating the duel…':host?(opp?'✅ '+esc(opp.name)+' is here!':'Waiting for your friend…'):(opp?'✅ Connected!':'Joining your friend…');
   $('#mpA').src=miniFace(ME,96).toDataURL();$('#mpAn').textContent=SV.name?SV.name+' (you)':'You';
   $('#mpBn').textContent=opp?opp.name:'Waiting…';$('#mpBs').classList.toggle('empty',!opp);$('#mpB').src=opp?miniFace(opp,96).toDataURL():$('#mpA').src;
-  $('#mpMsg').textContent=st==='connecting'?'':opp?'🔥 The duel starts now…':host?'The duel starts by itself when they join.':'Waiting for the room owner… (keep this screen open)';}
+  $('#mpMsg').textContent=st==='connecting'?'':opp?'🔥 The duel starts now…':host?'The duel starts by itself when they join.':'Keep this screen open. If your friend is still in WhatsApp, the duel starts as soon as they come back to the game.';}
 function draw2p(){const set=(id,p)=>{const f=mkFighter({name:p?p.name:'?',face:p?p.face:null,photo:p&&p.photo,toon:p?null:TOONS[0],eyes:p&&p.P&&p.P.e,mouth:p&&p.P&&p.P.m});$(id+' img').src=miniFace(f,140).toDataURL();$(id+' span').textContent=p?p.name:'+ Photo';$(id).classList.toggle('empty',!p);};set('#p2a',P2.a);set('#p2b',P2.b);}
 $('#p2a').addEventListener('click',()=>openFace('p1',(c,n,P)=>{P2.a={face:c,name:n,photo:1,P};draw2p();ov('#ov2p',true);}));
 $('#p2b').addEventListener('click',()=>openFace('p2',(c,n,P)=>{P2.b={face:c,name:n,photo:1,P};draw2p();ov('#ov2p',true);}));
@@ -1360,7 +1437,7 @@ function sendInvite(){const t=inviteText();if(navigator.share){navigator.share({
 const SELFHOST=!/__GAME_URL__|claude\.ai/.test(GAME_URL)||/[?&]bc\b/.test(location.search);
 const PUBLIC_URL='https://remykh.github.io/Slap-me/';
 function friendPlay(){auInit();sfx('pop');
-  if(!SELFHOST){toast('👥 Opening the public game site…');try{window.open(PUBLIC_URL+'?friend=1','_blank');}catch(e){}return;}
+  if(!SELFHOST){let w=null;try{w=window.open(PUBLIC_URL+'?friend=1','_blank');}catch(e){}if(w)toast('👥 Opening the public game site…');else{try{navigator.clipboard.writeText(PUBLIC_URL);}catch(e){}toast('👥 Open '+PUBLIC_URL.replace('https://','')+' in Safari to play with a friend (link copied)');}return;}
   const code=mkCode();NET.code=code;ov('#ov2p',true);mpView('mpLobby');netOpen(code,true);sendInvite();}
 on('#bFriendPlay',friendPlay);
 on('#bShop',openShop);on('#bBoard',openBoard);on('#bBadges',()=>{SV.bdgNew=0;save();renderHome();openBadges();});on('#bLeague',openLeagues);on('#b2p',friendPlay);
@@ -1401,7 +1478,12 @@ async function boot(){dailyCheck();const oldFace=await upgradeFaces().catch(()=>
   requestAnimationFrame(frame);const cn=navigator.connection;if(!cn||(!cn.saveData&&!/2g|3g/.test(cn.effectiveType||'')))setTimeout(()=>{try{faWorker().catch(()=>{});}catch(e){}},2500);
   try{document.fonts&&document.fonts.load('40px Bangers').then(()=>{for(const k in EMO_CACHE)delete EMO_CACHE[k];TOONS.forEach(()=>{});});}catch(e){}
   window.__T={M,HD,FX,SV,step,onTap,startMatch,applySab,ME:()=>ME,OPP:()=>OPP,play,REPLAY,goHome,gaugeVal,qualOf,buildOpp,showResults,shareLink,challengeURL,openFace,peLoad};}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)musStop();else if(M.phase!=='end'&&SV.snd&&AU.ctx)musStart();});
+const musWant=()=>SV.snd&&AU.ctx&&M.phase!=='end'&&($('#home').classList.contains('on')||$('#hud').classList.contains('on'));
+function musBack(){auWake();voUnlock();if(MUS.wasOn&&musWant()&&!MUS.on)musStart();if(MUS.on||!musWant())MUS.wasOn=false;}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(MUS.on)MUS.wasOn=true;musStop();}else musBack();});
+window.addEventListener('pageshow',musBack);window.addEventListener('focus',musBack);
+['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,musBack,{capture:true,passive:true}));
+setInterval(()=>{if(!document.hidden&&AU.ctx&&AU.ctx.state!=='running'&&MUS.on)MUS.wasOn=true;},1000);
 boot();
 
 </script>
